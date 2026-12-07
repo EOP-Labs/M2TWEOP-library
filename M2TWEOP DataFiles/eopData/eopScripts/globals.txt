@@ -449,6 +449,7 @@
 "mountStruct",
 "vector3",
 "generalBattleStruct",
+"mountEffect",
 "eduEntry",
 "attackStats",
 "defenseStats",

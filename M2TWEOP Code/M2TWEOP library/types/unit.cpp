@@ -1780,6 +1780,11 @@ namespace unitHelpers
 		return gameStringHelpers::uniStringToStr(*entry->localizedDescrShort);
 	}
 
+	mountEffect *getMountEffect(eduEntry *entry, int index)
+	{
+		return &entry->mountEffects[index];
+	}
+
 	void setUnitName(eduEntry* entry, const std::string& name)
 	{
 		const auto nameMem = techFuncs::createGameClass<UNICODE_STRING**>();
@@ -1916,6 +1921,7 @@ void luaPlugin::initUnits()
 		sol::usertype<unitGroup> unitGroup;
 		sol::usertype<siegeEngine> siegeEngineStruct;
 		sol::usertype<eduEntry>eduEntry;
+		sol::usertype<mountEffect> mountEffectType;
 		sol::usertype<descrMountEntry> mountStruct;
 		sol::usertype<projectile> projectileStruct;
 		sol::usertype<statPri> attackStats;
@@ -2891,7 +2897,23 @@ void luaPlugin::initUnits()
 	types.generalBattleStruct.set("stats", &generalInfo::stats);
 	types.generalBattleStruct.set("isGeneral", &generalInfo::isGeneral);
 	types.generalBattleStruct.set("isAlive", &generalInfo::isAlive);
-	
+
+	/// Mount Effect
+	//@section Mount Effect
+
+	/***
+	Mount effect
+	@tfield mountClass mountClass
+	@tfield int mountIndex
+	@tfield int bonus
+
+	@table mountEffect
+	*/
+	types.mountEffectType = luaState.new_usertype<mountEffect>("mountEffect");
+	types.mountEffectType.set("mountClass", &mountEffect::mountClass);
+	types.mountEffectType.set("mountIndex", &mountEffect::mountIndex);
+	types.mountEffectType.set("bonus", &mountEffect::bonus);
+
 	///Edu Entry
 	//@section Edu Entry
 
@@ -2988,6 +3010,8 @@ void luaPlugin::initUnits()
 	@tfield defenseStats mountDefenseStats
 	@tfield defenseStats animalDefenseStats
 	@tfield mountStruct mount
+	@tfield int mountEffectCount
+	@tfield getMountEffect getMountEffect
 	@tfield string primaryAnim
 	@tfield string secondaryAnim
 	@tfield hasOwnership hasOwnership
@@ -3003,6 +3027,7 @@ void luaPlugin::initUnits()
 	@table eduEntry
 	*/
 	types.eduEntry = luaState.new_usertype<eduEntry>("eduEntry");
+	types.eduEntry.set("mountEffectCount", &eduEntry::mountEffectCount);
 	types.eduEntry.set("eduType", sol::property(
 		                   &unitHelpers::getStringPropertyEDU<EduEntryStruct_Type>, &unitHelpers::setStringPropertyEDU<EduEntryStruct_Type>
 	                   ));
@@ -3108,8 +3133,15 @@ void luaPlugin::initUnits()
 	types.eduEntry.set("warCry", sol::property(&eduEntry::getWarCry, &eduEntry::setWarCry));
 	types.eduEntry.set("stakes", sol::property(&eduEntry::getStakes, &eduEntry::setStakes));
 	types.eduEntry.set("canSkirmish", sol::property(&eduEntry::getCanSkirmish, &eduEntry::setCanSkirmish));
-		
-		
+
+	/***
+	Get a mount effect.
+	@function eduEntry:getMountEffect
+	@tparam int index
+	@treturn mountEffect effect
+	*/
+	types.eduEntry.set_function("getMountEffect", &unitHelpers::getMountEffect);
+
 	/***
 	Check if a faction has ownership of this entry.
 	@function eduEntry:hasOwnership

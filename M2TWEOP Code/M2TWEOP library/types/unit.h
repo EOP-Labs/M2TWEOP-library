@@ -2602,6 +2602,7 @@ namespace unitHelpers
 	std::string getLocalizedUnitName(const eduEntry* entry);
 	std::string getLocalizedUnitDescr(const eduEntry* entry);
 	std::string getLocalizedUnitDescrShort(const eduEntry* entry);
+	mountEffect *getMountEffect(eduEntry *entry, int index);
 	void setUnitName(eduEntry* entry, const std::string& name);
 	void setUnitDescr(eduEntry* entry, const std::string& descr);
 	void setUnitDescrShort(eduEntry* entry, const std::string& descr);
