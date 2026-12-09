@@ -1562,6 +1562,7 @@ void luaPlugin::onPluginLoadF()
 	@tfield onCreateTooltipByCoords onCreateTooltipByCoords
 	@tfield onBlockadePort onBlockadePort
 	@tfield onUnitDestroy onUnitDestroy
+	@tfield onInstigateBattle onInstigateBattle
 
 	@table EventsFunctionsList
 	*/
