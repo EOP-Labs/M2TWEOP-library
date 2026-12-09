@@ -1016,6 +1016,14 @@ public:
 	static t_onUnitDestroy o_onUnitDestroy;
 	static void __thiscall onUnitDestroy(armyStruct* _this, unit* unit);
 
+	using t_onInstigateBattleResidence = void(__thiscall*)(battleDataS* _this, character* attacker, void* residence, int conflictType, bool night, bool some1, bool some2);
+	static t_onInstigateBattleResidence o_onInstigateBattleResidence;
+	static void __thiscall onInstigateBattleResidence(battleDataS* _this, character* attacker, void* residence, int conflictType, bool night, bool some1, bool some2);
+
+	using t_onInstigateBattleGeneral = void(__thiscall*)(battleDataS* _this, character* attacker, character* defender, int conflictType, bool night, bool some1, bool some2);
+	static t_onInstigateBattleGeneral o_onInstigateBattleGeneral;
+	static void __thiscall onInstigateBattleGeneral(battleDataS* _this, character* attacker, character* defender, int conflictType, bool night, bool some1, bool some2);
+
 	using t_onCreateTooltip = void(__thiscall*)(DWORD _this, void* p, UNICODE_STRING*** u);
 	static t_onCreateTooltip o_onCreateTooltip;
 	static void __thiscall onCreateTooltip(DWORD _this, void* p, UNICODE_STRING*** u);

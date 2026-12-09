@@ -1099,6 +1099,14 @@ void onUnitDestroy(armyStruct* army, unit* unit)
 	}
 }
 
+void onInstigateBattle(armyStruct* attacker, armyStruct* defender, int conflictType, bool night)
+{
+	if (plugData::data.luaAll.onInstigateBattle != nullptr)
+	{
+		tryLua((*plugData::data.luaAll.onInstigateBattle)(attacker, defender, conflictType, night))
+	}
+}
+
 void onLoadGamePl(const std::vector<std::string>* saveFiles)
 {
 	if (plugData::data.luaAll.onLoadSaveFile != nullptr)
@@ -4887,6 +4895,23 @@ void luaPlugin::onPluginLoadF()
 	*/
 	onUnitDestroy = new sol::function(luaState["onUnitDestroy"]);
 	checkLuaFunc(&onUnitDestroy);
+
+	/***
+	Called when the battle is initialized.   
+	
+	@function onInstigateBattle
+	@tparam armyStruct attackerArmy
+	@tparam armyStruct defenderArmy
+	@tparam int conflictType
+	@tparam bool isNightBattle
+	
+	@usage
+	function onInstigateBattle(attacker, defender, conflictType, night)
+	--something here
+	end
+	*/
+	onInstigateBattle = new sol::function(luaState["onInstigateBattle"]);
+	checkLuaFunc(&onInstigateBattle);
 
 
 	if (onPluginLoad != nullptr)

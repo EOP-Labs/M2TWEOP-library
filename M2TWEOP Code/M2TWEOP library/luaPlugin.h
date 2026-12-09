@@ -368,6 +368,7 @@ public:
 	sol::function* onCreateTooltipByCoords = nullptr;
 	sol::function* onBlockadePort = nullptr;
 	sol::function* onUnitDestroy = nullptr;
+	sol::function* onInstigateBattle = nullptr;
 	static void checkLuaFunc(sol::function** lRef);
 private:
 

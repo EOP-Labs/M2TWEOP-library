@@ -3480,6 +3480,8 @@ minHookFunctions::t_fleeConstructor                        minHookFunctions::o_f
 minHookFunctions::t_onBlockadePort                         minHookFunctions::o_onBlockadePort = nullptr;
 minHookFunctions::t_onQuickLoading                         minHookFunctions::o_onQuickLoading = nullptr;
 minHookFunctions::t_onUnitDestroy                          minHookFunctions::o_onUnitDestroy = nullptr;
+minHookFunctions::t_onInstigateBattleResidence             minHookFunctions::o_onInstigateBattleResidence = nullptr;
+minHookFunctions::t_onInstigateBattleGeneral               minHookFunctions::o_onInstigateBattleGeneral = nullptr;
 minHookFunctions::t_onCreateTooltip                        minHookFunctions::o_onCreateTooltip = nullptr;
 minHookFunctions::t_onCreateTooltipByCoords                minHookFunctions::o_onCreateTooltipByCoords = nullptr;
 minHookFunctions::t_onCreateCapabilityUnicodeString        minHookFunctions::o_onCreateCapabilityUnicodeString = nullptr;
@@ -3571,6 +3573,8 @@ void minHookFunctions::init()
 	MIN_HOOK(a_onBlockadePort,                         onBlockadePort,                         o_onBlockadePort);
 	MIN_HOOK(a_onQuickLoading,                         onQuickLoading,                         o_onQuickLoading);
 	MIN_HOOK(a_onUnitDestroy,                          onUnitDestroy,                          o_onUnitDestroy);
+	MIN_HOOK(a_onInstigateBattleResidence,             onInstigateBattleResidence,             o_onInstigateBattleResidence);
+	MIN_HOOK(a_onInstigateBattleGeneral,               onInstigateBattleGeneral,               o_onInstigateBattleGeneral);
 	MIN_HOOK(a_onCreateTooltip,                        onCreateTooltip,                        o_onCreateTooltip);
 	MIN_HOOK(a_onCreateTooltipByCoords,                onCreateTooltipByCoords,                o_onCreateTooltipByCoords);
 	MIN_HOOK(a_onCreateCapabilityUnicodeString,        onCreateCapabilityUnicodeString,        o_onCreateCapabilityUnicodeString);
@@ -3919,6 +3923,36 @@ void __thiscall minHookFunctions::onUnitDestroy(armyStruct* _this, unit* unit)
 {
 	gameEvents::onUnitDestroy(_this, unit);
 	o_onUnitDestroy(_this, unit);
+}
+
+static struct residenceVtable
+{
+	DWORD* vTable;
+};
+void __thiscall minHookFunctions::onInstigateBattleResidence(battleDataS* _this, character* attacker, void* residence, int conflictType, bool night, bool some1, bool some2)
+{
+	const DWORD vTable       = *reinterpret_cast<residenceVtable*>(residence)->vTable;
+	const int gameVersion    = gameHelpers::getGameVersion();
+	const DWORD isSettlement = gameVersion == 1 ? 0x5E49A0 : 0x5E4E10;
+	const DWORD isFort       = gameVersion == 1 ? 0x4BC490 : 0x4BCA20;
+
+	if (vTable == isSettlement)
+	{
+		settlementStruct* settlement = reinterpret_cast<settlementStruct*>(residence);
+		gameEvents::onInstigateBattle(attacker->army, settlement->army, conflictType, night);
+	}
+	else if (vTable == isFort)
+	{
+		fortStruct* fort = reinterpret_cast<fortStruct*>(residence);
+		gameEvents::onInstigateBattle(attacker->army, fort->army, conflictType, night);
+	}
+	o_onInstigateBattleResidence(_this, attacker, residence, conflictType, night, some1, some2);
+}
+
+void __thiscall minHookFunctions::onInstigateBattleGeneral(battleDataS* _this, character* attacker, character* defender, int conflictType, bool night, bool some1, bool some2)
+{
+	gameEvents::onInstigateBattle(attacker->army, defender->army, conflictType, night);
+	o_onInstigateBattleGeneral(_this, attacker, defender, conflictType, night, some1, some2);
 }
 
 /////////////////////////

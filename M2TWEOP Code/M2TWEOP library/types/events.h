@@ -265,6 +265,7 @@ namespace gameEvents
 	std::string* onCreateTooltipByCoords(int xCoord, int yCoord);
 	void onBlockadePort(character* admiral, portBuildingStruct* port);
 	void onUnitDestroy(armyStruct* army, unit* unit);
+	void onInstigateBattle(armyStruct* attacker, armyStruct* defender, int conflictType, bool night);
 	
 	template<EventType EvType> class Event :public EventBase
 	{

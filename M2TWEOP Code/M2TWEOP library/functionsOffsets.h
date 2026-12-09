@@ -457,6 +457,8 @@ public:
 		DWORD a_onSetSliderState = NULL;
 		DWORD a_onElementReset = NULL;
 		DWORD a_onUnitDestroy = NULL;
+		DWORD a_onInstigateBattleResidence = NULL;
+		DWORD a_onInstigateBattleGeneral = NULL;
 		DWORD a_onSetColor = NULL;
 		DWORD a_onCreateDebugInfoText = NULL;
 		DWORD a_onCharacterInfoFrameInit = NULL;
